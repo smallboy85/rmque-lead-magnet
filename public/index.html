@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Front Office Tandem — A Free Guide</title>
+<meta name="description" content="A free guide: how we started Sofia, Johnny & the Front Office Tandem. Grab the ebook — no headcount, no missed calls.">
+<meta name="theme-color" content="#05080e">
+<style>
+:root{
+  --bg-top:#081020; --bg-bot:#05080e;
+  --cyan:#44ccff; --cyan-soft:#7ce4ff; --violet:#7b5cff;
+  --gold:#ffd700; --gold2:#ffb347; --pink:#ff4da6; --pink-light:#ff8fc4;
+  --text:#eef5fc; --sub:#c7d7e6; --muted:#9fb6c9;
+  --panel:#0f172a; --line:#24344a;
+  --ff:"Helvetica Neue","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--ff);color:var(--text);min-height:100vh;
+  background:
+    radial-gradient(900px 700px at 82% 4%, rgba(68,204,255,.16), transparent 60%),
+    radial-gradient(900px 700px at 8% 98%, rgba(123,92,255,.18), transparent 60%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bot));
+  background-attachment:fixed;
+}
+/* faint starfield */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 70% 20%, rgba(255,255,255,.4), transparent),
+    radial-gradient(1.5px 1.5px at 40% 70%, rgba(255,255,255,.35), transparent),
+    radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,.4), transparent),
+    radial-gradient(1px 1px at 55% 45%, rgba(255,255,255,.3), transparent);
+  opacity:.7;
+}
+.wrap{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 24px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:28px 0}
+.brand{font-weight:600;letter-spacing:.12em;color:var(--muted);font-size:14px}
+.chip{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--cyan-soft);
+  border:1.5px solid var(--line);border-radius:999px;padding:8px 16px}
+.hero{padding:40px 0 8px}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:.22em;font-size:13px;margin-bottom:18px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.02;font-weight:800;letter-spacing:-.01em}
+h1 .g{background:linear-gradient(90deg,var(--cyan-soft),#fff 45%,var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:20px;font-size:19px;line-height:1.6;color:var(--sub);max-width:640px}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:48px;padding:36px 0 20px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr;gap:34px}}
+/* ebook card */
+.book{position:relative;width:100%;max-width:340px;margin:0 auto}
+.book::before{content:"";position:absolute;inset:-24px;z-index:-1;
+  background:radial-gradient(60% 60% at 50% 40%, rgba(123,92,255,.5), transparent 70%);
+  filter:blur(6px);animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.book img{width:100%;border-radius:16px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);
+  border:1px solid var(--line);display:block}
+.book-tag{text-align:center;margin-top:16px;color:var(--muted);font-size:14px}
+/* what's inside */
+.inside h2{font-size:14px;letter-spacing:.16em;color:var(--muted);font-weight:700;margin-bottom:18px}
+.inside ul{list-style:none;display:grid;gap:12px;margin-bottom:26px}
+.inside li{display:flex;gap:12px;align-items:flex-start;color:var(--sub);font-size:15.5px;line-height:1.5}
+.inside li .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;font-weight:800;font-size:13px;color:#05080e;background:var(--cyan)}
+.inside li:nth-child(2) .n{background:var(--pink)}
+.inside li:nth-child(3) .n{background:var(--gold)}
+/* opt-in form */
+.form{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:26px}
+.form label{display:block;font-size:14px;color:var(--sub);margin-bottom:12px;font-weight:600}
+.row{display:flex;gap:12px}
+@media(max-width:520px){.row{flex-direction:column}}
+.form input{flex:1;min-width:0;background:#0a1220;border:1.5px solid var(--line);
+  border-radius:12px;padding:15px 16px;color:var(--text);font-size:16px;font-family:var(--ff)}
+.form input:focus{outline:none;border-color:var(--cyan)}
+.btn{border:none;cursor:pointer;font-family:var(--ff);font-weight:800;font-size:15px;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));color:#1a1400;
+  padding:15px 24px;border-radius:12px;white-space:nowrap;transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.fine{margin-top:14px;color:var(--muted);font-size:13px;line-height:1.5}
+/* success */
+.done{display:none;background:var(--panel);border:1.5px solid var(--cyan);border-radius:20px;padding:26px}
+.done.show{display:block}
+.done h3{color:var(--cyan-soft);font-size:20px;margin-bottom:8px}
+.done p{color:var(--sub);font-size:15px;line-height:1.6;margin-bottom:18px}
+.dl{display:inline-flex;align-items:center;gap:10px;font-weight:800;color:var(--cyan-soft);
+  font-size:17px;text-decoration:none;border:2px solid var(--cyan);border-radius:14px;padding:15px 22px}
+.dl:hover{background:rgba(68,204,255,.12)}
+.trust{display:flex;flex-wrap:wrap;gap:22px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.trust span{display:flex;gap:8px;align-items:center}
+.trust b{color:var(--sub)}
+footer{padding:30px 0 60px;color:var(--muted);font-size:14px;line-height:1.7}
+footer a{color:var(--cyan-soft);text-decoration:none;font-weight:600}
+footer .ctas{display:flex;flex-wrap:wrap;gap:26px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">RM QUE &nbsp;·&nbsp; AI AUTOBOTS</div>
+    <div class="chip">FREE GUIDE</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">A FREE EBOOK, FOR YOUR EMAIL</div>
+    <h1>Your next hire is<br><span class="g">already online.</span></h1>
+    <p class="sub">The story of <b style="color:var(--pink)">Sofia</b> (the AI Receptionist),
+    <b style="color:var(--gold)">Johnny</b> (the AI Sales Agent), and the
+    <b style="color:var(--cyan-soft)">Front Office Tandem</b> — how it started and how you
+    put it to work. Grab the guide: no headcount, no missed calls, no un-followed-up leads.</p>
+  </div>
+
+  <div class="grid">
+    <div class="book">
+      <img src="/ebook-cover.jpg" alt="The Front Office Tandem — ebook cover">
+      <div class="book-tag">The Front Office Tandem · 10 pages · PDF</div>
+    </div>
+
+    <div class="inside">
+      <h2>WHAT'S INSIDE</h2>
+      <ul>
+        <li><span class="n">1</span><span>The small-business gap — why calls get missed and leads go cold</span></li>
+        <li><span class="n">2</span><span>Meet <b style="color:var(--pink)">Sofia</b> — answers every call 24/7, books it, keeps your number</span></li>
+        <li><span class="n">3</span><span>Meet <b style="color:var(--gold)">Johnny</b> — qualifies the lead, answers, follows up to a yes</span></li>
+        <li><span class="n">4</span><span>The handoff — one front office, two agents, plus how to hire them</span></li>
+      </ul>
+
+      <form class="form" id="form" novalidate>
+        <label for="email">Get the free guide</label>
+        <div class="row">
+          <input id="email" type="email" inputmode="email" autocomplete="email"
+                 placeholder="you@business.ph" required>
+          <button class="btn" type="submit" id="getBtn">Get the guide</button>
+        </div>
+        <div class="fine" id="formNote">No spam, ever. One email to deliver the guide — unsubscribe in one tap.</div>
+      </form>
+
+      <div class="done" id="done">
+        <h3>You're in. Your guide is ready.</h3>
+        <p>Download it now — and we've saved your email so we can send it to you
+        too. Take your time reading it.</p>
+        <a class="dl" id="dlBtn" href="/guide" download="The-Front-Office-Tandem.pdf">
+          ⬇ &nbsp;Download the free guide (PDF)</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust">
+    <span>🇵🇭 <b>Built in the PH</b></span>
+    <span>🔓 <b>Open-source MIT</b></span>
+    <span>📞 <b>Recorded demo call</b></span>
+    <span>✉️ <b>No fake testimonials, no invented pricing</b></span>
+  </div>
+
+  <footer>
+    <div>Want to see it live instead of reading about it?</div>
+    <div class="ctas">
+      <a href="/guide" download>Download the guide</a>
+      <a href="/audit">🔎 Free AI listing audit — paste, score, fix →</a>
+      <a href="https://agents.rmqueonlinebusiness.com/tandem" target="_blank" rel="noopener">The Front Office Tandem →</a>
+      <a href="https://t.me/johnny_outbot" target="_blank" rel="noopener">Chat @johnny_outbot</a>
+    </div>
+    <div style="margin-top:16px">RM QUE · AI AUTOBOTS · BUILT IN THE PH</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var form = document.getElementById('form');
+  var done = document.getElementById('done');
+  var email = document.getElementById('email');
+  var note = document.getElementById('formNote');
+  var btn = document.getElementById('getBtn');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = email.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val)){
+      note.textContent = 'Please enter a valid email address.';
+      note.style.color = '#ffb347';
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    fetch('/api/subscribe', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ email:val,
+        ref: document.referrer || 'direct', source:'lead-magnet' })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      form.style.display='none';
+      done.classList.add('show');
+    })
+    .catch(function(){
+      note.textContent='Almost there — please try again in a moment.';
+      note.style.color='#ffb347';
+      btn.disabled=false; btn.textContent='Get the guide';
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free AI Listing Audit — Anna, the Seller Copilot</title>
+<meta name="description" content="Paste one product listing. Anna scores it 0-100 and shows the exact fixes — free, in seconds. No account, no call, no sales pitch.">
+<meta name="theme-color" content="#05080e">
+<style>
+:root{
+  --bg-top:#081020; --bg-bot:#05080e;
+  --cyan:#44ccff; --cyan-soft:#7ce4ff; --violet:#7b5cff;
+  --gold:#ffd700; --gold2:#ffb347; --pink:#ff4da6; --pink-light:#ff8fc4;
+  --green:#7fe0b0; --green2:#22c55e;
+  --text:#eef5fc; --sub:#c7d7e6; --muted:#9fb6c9;
+  --panel:#0f172a; --line:#24344a;
+  --ff:"Helvetica Neue","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--ff);color:var(--text);min-height:100vh;
+  background:
+    radial-gradient(900px 700px at 82% 4%, rgba(34,197,94,.14), transparent 60%),
+    radial-gradient(900px 700px at 8% 98%, rgba(123,92,255,.18), transparent 60%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bot));
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgba(255,255,255,.55), transparent 100%),
+    radial-gradient(1px 1px at 34% 68%, rgba(255,255,255,.35), transparent 100%),
+    radial-gradient(1.6px 1.6px at 58% 14%, rgba(255,255,255,.45), transparent 100%),
+    radial-gradient(1px 1px at 76% 52%, rgba(255,255,255,.3), transparent 100%),
+    radial-gradient(1.4px 1.4px at 88% 82%, rgba(255,255,255,.4), transparent 100%),
+    radial-gradient(1px 1px at 22% 88%, rgba(255,255,255,.3), transparent 100%);
+}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:28px 20px 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}
+.brand{font-size:12px;letter-spacing:.22em;color:var(--muted);font-weight:700}
+.chip{font-size:10.5px;letter-spacing:.14em;font-weight:800;color:#062012;
+  background:linear-gradient(135deg,var(--green),var(--cyan));padding:7px 13px;border-radius:999px}
+.hero{margin:6px 0 26px}
+.eyebrow{font-size:12px;letter-spacing:.26em;color:var(--green);font-weight:800;margin-bottom:14px}
+h1{font-size:clamp(30px,5.4vw,52px);line-height:1.06;font-weight:800;letter-spacing:-.02em}
+h1 .g{background:linear-gradient(90deg,var(--green),var(--cyan) 60%,var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:16px;color:var(--sub);font-size:16.5px;line-height:1.65;max-width:640px}
+.sub b{color:var(--green)}
+.panel{background:var(--panel);border:1.5px solid var(--line);border-radius:20px;padding:26px;margin-top:8px}
+.panel label{display:block;font-size:14px;color:var(--sub);margin-bottom:12px;font-weight:600}
+textarea{width:100%;min-height:190px;resize:vertical;background:#0a1220;color:var(--text);
+  border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px;
+  font-family:var(--ff);line-height:1.5}
+textarea:focus{outline:none;border-color:var(--green)}
+textarea::placeholder{color:#5d7590}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{background:linear-gradient(135deg,var(--green2),var(--green));color:#062012;border:0;cursor:pointer;
+  font-weight:800;font-size:15px;padding:15px 26px;border-radius:12px;transition:transform .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.fine{font-size:12.5px;color:var(--muted);margin-top:12px;line-height:1.5}
+.err{color:#ffb347;font-weight:600}
+/* result */
+#result{margin-top:26px;display:none}
+.scorebar{display:flex;gap:18px;align-items:center;background:#0a1220;border:1.5px solid var(--line);
+  border-radius:16px;padding:20px 22px;flex-wrap:wrap}
+.score-num{font-size:52px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.verdict{color:var(--sub);font-size:15px;line-height:1.5;max-width:420px}
+.fixes{margin-top:18px;display:grid;gap:10px}
+.fix{background:#0a1220;border:1.5px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:12px;padding:14px 16px}
+.fix p{font-size:14.5px;line-height:1.55;color:var(--text)}
+.fix .fk{font-size:11px;letter-spacing:.12em;font-weight:800;color:var(--gold);display:block;margin-bottom:5px}
+.strengths{margin-top:16px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.cta-row{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:14px;
+  padding:13px 20px;border-radius:12px;color:#062012;background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.cta.ghost{background:transparent;color:var(--sub);border:1.5px solid var(--line)}
+.optin{margin-top:22px;background:#0a1220;border:1.5px solid var(--line);border-radius:16px;padding:20px}
+.optin h3{font-size:16px;margin-bottom:6px}
+.optin p{font-size:13.5px;color:var(--sub);line-height:1.55;margin-bottom:12px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);
+  font-size:13px;color:var(--muted)}
+.trust b{color:var(--text)}
+footer{margin-top:40px;color:var(--muted);font-size:13px;line-height:1.7}
+footer .ctas{display:flex;flex-wrap:wrap;gap:26px;margin-top:14px}
+footer a{color:var(--cyan-soft);text-decoration:none;font-weight:600}
+.backlink{color:var(--cyan-soft);text-decoration:none;font-weight:600;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">RM QUE &nbsp;·&nbsp; AI AUTOBOTS</div>
+    <div class="chip">FREE AUDIT</div>
+  </div>
+
+  <div class="hero">
+    <div class="eyebrow">ANNA · THE SELLER COPILOT · FREE LISTING AUDIT</div>
+    <h1>Paste one listing.<br><span class="g">See what's costing you sales.</span></h1>
+    <p class="sub"><b>Anna</b> reads your product listing the way a careful buyer does — and scores it
+    0–100 with the exact fixes that raise it. Title, completeness, wording, risky claims.
+    <b>Free, in seconds. No account, no call, no sales pitch.</b></p>
+  </div>
+
+  <div class="panel">
+    <label for="listing">Paste your product listing (title, description, price — anything you have)</label>
+    <textarea id="listing" placeholder="Example:&#10;Phone Case Tempered Glass&#10;Made of premium quality material, 100% guaranteed shatterproof and unbreakable. Best in the market!&#10;₱149"></textarea>
+    <div class="row" style="margin-top:14px">
+      <button class="btn" type="button" id="goBtn">Audit my listing</button>
+      <a class="backlink" href="/">or get the free ebook guide →</a>
+    </div>
+    <div class="fine" id="note">Runs in your browser against Anna's real analyzer — the same engine our
+    paying sellers use. Your listing text is not stored.</div>
+  </div>
+
+  <div id="result">
+    <div class="scorebar">
+      <div>
+        <div class="score-num" id="scoreNum">–</div>
+        <div style="font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700;margin-top:4px">/ 100</div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+    <div class="fixes" id="fixes"></div>
+    <div class="strengths" id="strengths"></div>
+
+    <div class="optin" id="optin">
+      <h3>Want Anna to fix it for you?</h3>
+      <p>Anna rewrites the listing, drafts buyer replies in your tone, and never sends anything
+      without your OK. Drop your email and we'll send the 1-page cheat sheet — the 7 fixes that
+      raise any listing's score fastest.</p>
+      <div class="row">
+        <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@business.ph"
+          style="flex:1;min-width:220px;background:#081020;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;color:var(--text);font-size:14px">
+        <button class="btn" type="button" id="subBtn">Send me the cheat sheet</button>
+      </div>
+      <div class="fine" id="subNote">No spam, ever. Unsubscribe in one tap.</div>
+    </div>
+
+    <div class="cta-row">
+      <a class="cta" href="https://t.me/johnny_outbot" target="_blank" rel="noopener">💬 Chat @johnny_outbot — hire Anna</a>
+      <a class="cta ghost" href="https://agents.rmqueonlinebusiness.com/anna/" target="_blank" rel="noopener">See Anna's full page →</a>
+    </div>
+  </div>
+
+  <div class="trust">
+    <span>🇵🇭 <b>Built in the PH</b></span>
+    <span>🔓 <b>Open-source MIT</b></span>
+    <span>🛡️ <b>Approval-gated: Anna never sends without your OK</b></span>
+    <span>✉️ <b>No fake testimonials, no invented pricing</b></span>
+  </div>
+
+  <footer>
+    <div>RM QUE · AI AUTOBOTS · BUILT IN THE PH</div>
+    <div class="ctas">
+      <a href="/">Get the free ebook guide</a>
+      <a href="https://agents.rmqueonlinebusiness.com" target="_blank" rel="noopener">agents.rmqueonlinebusiness.com</a>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('goBtn');
+  var note = document.getElementById('note');
+  var result = document.getElementById('result');
+  var VERDICTS = {
+    strong:  'strong — small polish left',
+    decent:  'decent — clear wins available',
+    work:    'needs work — buyers may be skipping it',
+    weak:    'weak — this one is losing sales quietly'
+  };
+  function bandLabel(v){ return v.indexOf('strong')===0 ? VERDICTS.strong
+    : v.indexOf('decent')===0 ? VERDICTS.decent
+    : v.indexOf('needs')===0 ? VERDICTS.work : VERDICTS.weak; }
+  btn.addEventListener('click', function(){
+    var text = document.getElementById('listing').value.trim();
+    if(text.length < 10){
+      note.textContent = 'Paste a bit more — Anna needs the title or description to audit it (at least 10 characters).';
+      note.className = 'fine err';
+      return;
+    }
+    btn.disabled = true; btn.textContent = 'Anna is reading…';
+    note.textContent = ''; note.className = 'fine';
+    fetch('/api/audit', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ listing: text.slice(0, 8000) })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      btn.disabled = false; btn.textContent = 'Audit my listing';
+      if(!d.ok){
+        note.textContent = d.error || 'Something went wrong — please try again.';
+        note.className = 'fine err';
+        return;
+      }
+      renderResult(d);
+    })
+    .catch(function(){
+      btn.disabled = false; btn.textContent = 'Audit my listing';
+      note.textContent = 'Almost there — please try again in a moment.';
+      note.className = 'fine err';
+    });
+  });
+
+  function renderResult(d){
+    var num = document.getElementById('scoreNum');
+    num.textContent = d.score;
+    num.style.color = d.score >= 80 ? '#7fe0b0' : d.score >= 60 ? '#ffd700' : '#ff8fc4';
+    document.getElementById('verdict').innerHTML =
+      '<b style="color:var(--text)">' + d.product_name.replace(/</g,'&lt;') + '</b><br>' + bandLabel(d.verdict);
+    var fixes = document.getElementById('fixes');
+    fixes.innerHTML = (d.top_fixes || []).map(function(f){
+      return '<div class="fix"><span class="fk">' + (f.status === 'fail' ? 'FIX THIS FIRST' : 'IMPROVE') +
+        '</span><p><b>' + f.check.replace(/</g,'&lt;') + '</b> — ' + f.detail.replace(/</g,'&lt;') + '</p></div>';
+    }).join('') || '<div class="fix"><p>No blocking issues found — nice listing!</p></div>';
+    var st = document.getElementById('strengths');
+    st.textContent = (d.strengths && d.strengths.length)
+      ? '✓ Already good: ' + d.strengths.join(' · ') : '';
+    result.style.display = 'block';
+    result.scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  var subBtn = document.getElementById('subBtn');
+  subBtn.addEventListener('click', function(){
+    var val = document.getElementById('email').value.trim();
+    var subNote = document.getElementById('subNote');
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(val)){
+      subNote.textContent = 'Please enter a valid email address.';
+      subNote.className = 'fine err';
+      return;
+    }
+    subBtn.disabled = true; subBtn.textContent = 'Sending…';
+    fetch('/api/subscribe', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ email:val, ref:'free-audit', source:'free-audit' })
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d.ok){
+        document.getElementById('optin').innerHTML =
+          '<h3>You\\'re in. Check your inbox.</h3><p>The 7-fix cheat sheet is on its way. Meanwhile, the guide is ready too:</p>' +
+          '<div class="cta-row"><a class="cta" href="/guide" download>⬇ &nbsp;Download the free guide (PDF)</a></div>';
+      } else {
+        subNote.textContent = d.error || 'Please try again in a moment.';
+        subNote.className = 'fine err';
+        subBtn.disabled = false; subBtn.textContent = 'Send me the cheat sheet';
+      }
+    })
+    .catch(function(){
+      subNote.textContent = 'Almost there — please try again in a moment.';
+      subNote.className = 'fine err';
+      subBtn.disabled = false; subBtn.textContent = 'Send me the cheat sheet';
+    });
+  });
+})();
+</script>
+</body>
+</html>

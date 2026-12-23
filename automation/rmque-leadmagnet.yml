@@ -1,0 +1,7 @@
+tunnel: 253f3ab5-d582-463c-a240-7e0fa591b5ad
+credentials-file: /Users/rogelioquevedo/.cloudflared/253f3ab5-d582-463c-a240-7e0fa591b5ad.json
+protocol: http2
+ingress:
+  - hostname: free.rmqueonlinebusiness.com
+    service: http://127.0.0.1:8040
+  - service: http_status:404
