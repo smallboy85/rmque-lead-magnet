@@ -1,0 +1,33 @@
+[build]
+  publish = "public"
+  command = "python build_ebook.py"
+
+[[redirects]]
+  from = "/guide"
+  to = "/ebook.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/ebook"
+  to = "/ebook.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/download"
+  to = "/ebook.pdf"
+  status = 302
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[context.production.environment]
+  PYTHON_VERSION = "3.11"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
